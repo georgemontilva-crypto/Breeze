@@ -10,6 +10,7 @@ export default function Portal() {
   const root = useRef<HTMLDivElement>(null)
   const ctrlW = useRef(makeControl())
   const ctrlB = useRef(makeControl())
+  const ctrlX = useRef(makeControl())
   const [vertical, setVertical] = useState(() => window.matchMedia('(max-width: 760px)').matches)
 
   useEffect(() => {
@@ -24,10 +25,12 @@ export default function Portal() {
   useEffect(() => {
     if (vertical) {
       Object.assign(ctrlW.current, { x: 0.2, y: 0.25, scale: 0.6 })
-      Object.assign(ctrlB.current, { x: -0.2, y: -0.25, scale: 0.6 })
+      Object.assign(ctrlB.current, { x: -0.31, y: -0.27, scale: 0.52 })
+      Object.assign(ctrlX.current, { x: -0.09, y: -0.25, scale: 0.46 })
     } else {
       Object.assign(ctrlW.current, { x: -0.25, y: -0.03, scale: 0.92 })
-      Object.assign(ctrlB.current, { x: 0.25, y: -0.03, scale: 0.92 })
+      Object.assign(ctrlB.current, { x: 0.15, y: 0.0, scale: 0.86 })
+      Object.assign(ctrlX.current, { x: 0.285, y: 0.02, scale: 0.62 })
     }
   }, [vertical])
 
@@ -51,7 +54,8 @@ export default function Portal() {
       el.style.setProperty('--split', `${cur}%`)
       const k = (cur - 50) / 22
       ctrlW.current.scale = (vertical ? 0.6 : 0.92) + Math.max(0, k) * 0.1
-      ctrlB.current.scale = (vertical ? 0.6 : 0.92) + Math.max(0, -k) * 0.1
+      ctrlB.current.scale = (vertical ? 0.52 : 0.86) + Math.max(0, -k) * 0.1
+      ctrlX.current.scale = (vertical ? 0.46 : 0.62) + Math.max(0, -k) * 0.08
     }
     raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave) }
@@ -88,6 +92,7 @@ export default function Portal() {
         <div className="portal__bg" />
         <div className="portal__word" aria-hidden>DARK</div>
         <BottleStage side="black" flavorId="original" control={ctrlB} fill={0.6} autoRotate={-0.35} />
+        <BottleStage side="black" model="blister" flavorId="bluerazz" control={ctrlX} fill={0.6} autoRotate={0} />
         <div className="portal__logo-wrap"><Logo variant="silver" className="portal__logo" /></div>
         <div className="portal__cta">
           <span className="eyebrow">The dark side</span>
