@@ -141,6 +141,7 @@ export default function BottleStage({ side, flavorId, control, interactive = fal
       const dy = e.clientY - lastY
       const now = performance.now()
       dragTarget += dx * 0.012
+      if (blister) dragTarget = THREE.MathUtils.clamp(dragTarget, -0.5, 0.5)
       tiltTarget = THREE.MathUtils.clamp(tiltTarget + dy * 0.004, -0.35, 0.35)
       vel = (dx * 0.012) / Math.max(1, now - lastT) * 16
       lastX = e.clientX; lastY = e.clientY; lastT = now
@@ -206,7 +207,7 @@ export default function BottleStage({ side, flavorId, control, interactive = fal
 
       if (swap) {
         const t = Math.min(1, (now - swap.start) / 1100)
-        swapSpin = easeInOut(t) * Math.PI * 2
+        swapSpin = blister ? Math.sin(t * Math.PI) * 0.55 : easeInOut(t) * Math.PI * 2
         if (t > 0.45 && !swap.done && swap.tex) {
           bottle.setLabel(swap.tex)
           swap.done = true
@@ -224,7 +225,14 @@ export default function BottleStage({ side, flavorId, control, interactive = fal
       pmy += (my - pmy) * 0.05
       const c = control?.current
       const g = bottle.group
-      g.rotation.y = auto + drag + swapSpin + (c?.spin ?? 0) + pmx * 0.35
+      if (blister) {
+        // the card is flat: only sway gently left/right, never show the edge or the back
+        if (!pointerDown) { dragTarget *= 0.96; vel = 0 }
+        const sway = reduce ? 0 : Math.sin(now / 1700) * 0.32
+        g.rotation.y = THREE.MathUtils.clamp(sway + drag + swapSpin + pmx * 0.3, -0.62, 0.62)
+      } else {
+        g.rotation.y = auto + drag + swapSpin + (c?.spin ?? 0) + pmx * 0.35
+      }
       g.rotation.x = tiltDrag + (c?.tilt ?? 0) + pmy * 0.12
       g.rotation.z = (c?.tilt ?? 0) * -0.3
       g.position.x = (c?.x ?? 0) * visW

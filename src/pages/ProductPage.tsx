@@ -71,14 +71,14 @@ export default function ProductPage({ side, model = 'bottle' }: { side: Side; mo
 
         <div className={`pv__hint ${touched ? 'is-gone' : ''}`} aria-hidden>
           <svg viewBox="0 0 48 24" width="48" height="24"><path d="M4 12h40M4 12l6-6M4 12l6 6M44 12l-6-6M44 12l-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          Drag to rotate 360°
+          {isBlister ? 'Drag to tilt' : 'Drag to rotate 360°'}
         </div>
 
-        <div className="pv__views pv__in" role="group" aria-label="Camera views">
+        {!isBlister && <div className="pv__views pv__in" role="group" aria-label="Camera views">
           {views.map((v) => (
             <button key={v.id} className={activeView === v.id ? 'is-on' : ''} onClick={() => { setSpin(false); setActiveView(v.id); view.current?.snapTo(v.angle) }}>{v.label}</button>
           ))}
-        </div>
+        </div>}
 
         <div className="pv__tools pv__in">
           <button onClick={() => setSpin(!spin)} aria-pressed={spin} title="Auto rotate">

@@ -324,7 +324,7 @@ function BlisterDrop() {
         <div className="drop__view">
           <span className="drop__name script" key={f.id}>{f.name}</span>
           <BottleStage side="black" model="blister" flavorId={f.id} control={ctrl} interactive fill={0.74} autoRotate={0.35} className="drop__stage" />
-          <span className="fshow__hint">Drag to flip the card</span>
+          <span className="fshow__hint">Drag to tilt the card</span>
         </div>
       </div>
       <div className="drop__boxes">
