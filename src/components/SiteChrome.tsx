@@ -147,6 +147,7 @@ function Footer({ side }: { side: Side }) {
           <h4>Lines</h4>
           <a href="/botanical" onClick={(e) => { e.preventDefault(); go('/botanical', 'white', { x: e.clientX, y: e.clientY }) }}>Botanical Tablets</a>
           <a href="/7oh" onClick={(e) => { e.preventDefault(); go('/7oh', 'black', { x: e.clientX, y: e.clientY }) }}>7-OH Tablets</a>
+          <a href="/7oh/blister" onClick={(e) => { e.preventDefault(); go('/7oh/blister', 'black', { x: e.clientX, y: e.clientY }) }}>7-OH Blister <em className="ftr__new">New</em></a>
           <a href="/" onClick={(e) => { e.preventDefault(); go('/', side, { x: e.clientX, y: e.clientY }) }}>Choose a side</a>
         </div>
       </div>

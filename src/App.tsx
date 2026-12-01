@@ -33,7 +33,7 @@ function Titles() {
   useEffect(() => {
     const side = sideFromPath(loc.pathname)
     const seg = loc.pathname.split('/')[2]
-    const names: Record<string, string> = { about: 'About Us', product: 'Product', contact: 'Contact', 'lab-reports': 'Lab Reports' }
+    const names: Record<string, string> = { about: 'About Us', product: 'Product', contact: 'Contact', 'lab-reports': 'Lab Reports', blister: '7-OH Blister' }
     document.title = side
       ? `${seg ? names[seg] ?? 'Breeze' : products[side].name} — Breeze ${products[side].short}`
       : 'Breeze — Two sides. One Breeze.'
@@ -61,6 +61,7 @@ export default function App() {
             <Route path="product" element={<ProductPage key={s} side={s} />} />
             <Route path="contact" element={<Contact key={s} side={s} />} />
             <Route path="lab-reports" element={<LabReports key={s} side={s} />} />
+            {s === 'black' && <Route path="blister" element={<ProductPage key="blister" side="black" model="blister" />} />}
             <Route path="lab-report" element={<LabRoute side={s} />} />
           </Route>
         ))}

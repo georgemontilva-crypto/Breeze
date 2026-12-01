@@ -593,3 +593,53 @@ h1, h2, h3, h4, p { margin: 0; }
 .coa__doc.is-zoom img { width: 230%; max-width: none; }
 .coa__zoom { position: sticky; top: 0; left: 0; z-index: 2; display: inline-block; margin-bottom: 8px; padding: 6px 12px; border-radius: 99px; background: rgba(20,20,24,.75); color: #fff; font-family: var(--f-cond); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
 @media (min-width: 761px) { .coa__doc.is-zoom img { width: 160%; } }
+
+/* ================= 7-OH Blister ================= */
+.pv__lines { display: inline-flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(12px); pointer-events: auto; width: max-content; }
+.pv__lines button { position: relative; height: 38px; padding: 0 16px; border-radius: 99px; font-family: var(--f-cond); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: background .3s, color .3s; }
+.pv__lines button small { font-size: 10.5px; opacity: .7; }
+.pv__lines button.is-on { background: var(--btn); color: var(--btn-ink); }
+.pv__lines em, .drop__new, .ftr__new { font-style: normal; font-family: var(--f-cond); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; background: var(--fc); color: #0a0a0b; }
+.drop__new { margin-right: 8px; font-size: 11px; }
+.ftr__new { margin-left: 6px; vertical-align: 2px; }
+.pd__mediaWrap { position: sticky; top: 100px; display: grid; gap: 12px; }
+.pd__mediaWrap .pd__media { position: relative; top: 0; }
+.pd__shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pd__shots button { border-radius: 16px; overflow: hidden; border: 2px solid transparent; background: #ddd; transition: border-color .3s, transform .4s var(--ease); }
+.pd__shots button.is-on { border-color: var(--fc); }
+.pd__shots button:hover { transform: translateY(-2px); }
+.pd__shots img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+.drop { position: relative; overflow: hidden; padding: clamp(80px, 12vh, 140px) var(--gut) clamp(60px, 9vh, 110px); border-top: 1px solid var(--line); }
+.drop__bg { position: absolute; inset: 0; background: radial-gradient(40% 55% at 72% 45%, color-mix(in srgb, var(--fg) 30%, transparent), transparent 72%); transition: background 1s var(--ease); }
+.drop__inner { position: relative; max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.drop__copy { display: grid; gap: 20px; justify-items: start; }
+.drop__specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; width: 100%; border-radius: 20px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+.drop__specs > div { background: var(--bg2); padding: 14px; }
+.drop__specs dt { font-family: var(--f-cond); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.drop__specs dd { margin: 4px 0 0; font-family: var(--f-display); font-size: clamp(30px, 3.2vw, 42px); line-height: 1; }
+.drop__specs dd small { font-size: .45em; color: var(--fc); margin-left: 2px; }
+.drop__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.drop__view { position: relative; height: min(80vh, 760px); }
+.drop__stage { position: absolute; inset: 0; z-index: 2; }
+.drop__name { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); font-size: clamp(90px, 13vw, 200px); color: var(--fc); opacity: .85; white-space: nowrap; pointer-events: none; animation: fadeIn .8s var(--ease); }
+.drop__boxes { position: relative; max-width: var(--maxw); margin: 40px auto 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.drop__box { position: relative; border-radius: 22px; overflow: hidden; background: #d9d9dc; border: 2px solid transparent; transition: border-color .4s, box-shadow .5s, transform .6s var(--ease); }
+.drop__box img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.drop__box .script { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; font-size: 30px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75)); text-align: left; }
+.drop__box.is-on { border-color: var(--c); box-shadow: 0 24px 60px -24px var(--c); }
+@media (max-width: 1020px) {
+  .drop__inner { grid-template-columns: minmax(0, 1fr); }
+  .drop__inner > * { min-width: 0; }
+  .drop__view { order: -1; height: 62svh; }
+}
+@media (max-width: 760px) {
+  .drop { padding-top: 60px; }
+  .drop__view { height: 56svh; margin: 0 calc(-1 * var(--gut)); }
+  .drop__specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drop__boxes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 30px calc(-1 * var(--gut)) 0; padding: 0 var(--gut) 10px; scrollbar-width: none; }
+  .drop__boxes::-webkit-scrollbar { display: none; }
+  .drop__box { flex: 0 0 62vw; scroll-snap-align: center; }
+  .pd__mediaWrap { position: relative; top: 0; }
+  .pv__lines button { height: 34px; padding: 0 12px; font-size: 11px; }
+}

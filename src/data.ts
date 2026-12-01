@@ -108,3 +108,22 @@ export const coas: Record<Side, Record<string, Coa>> = {
 }
 export const coaUrl = (side: Side, id: string, kind: 'pdf' | 'img' | 'thumb') =>
   `/coa/${side}-${id}${kind === 'pdf' ? '.pdf' : kind === 'img' ? '.webp' : '-thumb.webp'}`
+
+/* ---------- 7-OH Blister (black side, second product) ---------- */
+const pick = (ids: string[]) => ids.map((id) => products.black.flavors.find((f) => f.id === id)!)
+export const blister: Product = {
+  side: 'black',
+  slug: 'blister',
+  base: '/7oh',
+  name: '7-OH Blister',
+  short: 'Blister',
+  tagline: 'Six to go.',
+  price: '$39.99',
+  count: 6,
+  perTablet: 200,
+  total: 1200,
+  totalLabel: 'Per blister',
+  otherBase: '/botanical',
+  flavors: pick(['bluerazz', 'strawberry', 'watermelon', 'cherry', 'cottoncandy']),
+}
+export const blisterImg = (kind: 'card' | 'box' | 'combo', id: string) => `/blister/${kind}-${id}.webp`

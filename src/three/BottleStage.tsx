@@ -2,6 +2,7 @@ import { useEffect, useRef, type MutableRefObject } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { createBottle, loadLabel, type BottleHandle } from './bottle'
+import { createBlister } from './blister'
 import { labelUrl, products, type Side } from '../data'
 
 export interface StageControl {
@@ -23,11 +24,12 @@ interface Props {
   fill?: number // fraction of viewport height used by the bottle
   className?: string
   viewRef?: MutableRefObject<{ snapTo: (angle: number) => void } | null>
+  model?: 'bottle' | 'blister'
 }
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-export default function BottleStage({ side, flavorId, control, interactive = false, autoRotate = 0.25, fill = 0.62, className, viewRef }: Props) {
+export default function BottleStage({ side, flavorId, control, interactive = false, autoRotate = 0.25, fill = 0.62, className, viewRef, model = 'bottle' }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
   const api = useRef<{ setFlavor: (id: string) => void } | null>(null)
   const flavorRef = useRef(flavorId)
@@ -69,12 +71,16 @@ export default function BottleStage({ side, flavorId, control, interactive = fal
     fillL.position.set(4, -1, 5)
     scene.add(fillL)
 
-    const bottle: BottleHandle = createBottle(side)
+    const blister = model === 'blister' ? createBlister() : null
+    const bottle: BottleHandle = blister ?? createBottle(side)
+    const texUrl = (id: string) => (blister ? `/blister/card-${id}.webp` : labelUrl(side, id))
+    const accentOf = (id: string) => products[side].flavors.find((f) => f.id === id)?.glow ?? '#ffffff'
+    blister?.setAccent(accentOf(flavorRef.current))
     scene.add(bottle.group)
     const aniso = renderer.capabilities.getMaxAnisotropy()
 
     let current = flavorRef.current
-    loadLabel(labelUrl(side, current), aniso).then((t) => bottle.setLabel(t)).catch(() => {})
+    loadLabel(texUrl(current), aniso).then((t) => bottle.setLabel(t)).catch(() => {})
 
     // flavor swap with a spin
     let swap: { start: number; tex: THREE.Texture | null; done: boolean; id: string; color: THREE.Color } | null = null
@@ -82,10 +88,11 @@ export default function BottleStage({ side, flavorId, control, interactive = fal
     const setFlavor = (id: string) => {
       if (id === current) return
       current = id
+      blister?.setAccent(accentOf(id))
       const color = new THREE.Color(products[side].flavors.find((f) => f.id === id)?.glow ?? '#ffffff')
       const s = { start: performance.now(), tex: null as THREE.Texture | null, done: false, id, color }
       swap = s
-      loadLabel(labelUrl(side, id), aniso).then((t) => {
+      loadLabel(texUrl(id), aniso).then((t) => {
         if (swap === s) s.tex = t
         else if (current === id) bottle.setLabel(t)
       }).catch(() => {})
@@ -246,7 +253,7 @@ export default function BottleStage({ side, flavorId, control, interactive = fal
       api.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [side, interactive, fill])
+  }, [side, interactive, fill, model])
 
   useEffect(() => {
     flavorRef.current = flavorId

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import BottleStage, { makeControl } from '../three/BottleStage'
-import { photoUrl, products, type Side } from '../data'
+import { blister, blisterImg, photoUrl, products, type Side } from '../data'
 import { gsap, ScrollTrigger } from '../lib/smooth'
 import { isMobile, useReveals, useTilt } from '../lib/hooks'
 import { useUI } from '../components/UI'
@@ -17,6 +17,7 @@ export default function SideHome({ side }: { side: Side }) {
       <Marquee side={side} />
       <FlavorShowcase side={side} />
       {side === 'white' ? <MotionGallery /> : <Lineup />}
+      {side === 'black' && <BlisterDrop />}
       {side === 'white' && <Campaign />}
       <LabTeaser side={side} />
       <section className="statement">
@@ -277,6 +278,62 @@ function Lineup() {
             </figure>
           ))}
         </div>
+      </div>
+    </section>
+  )
+}
+
+function BlisterDrop() {
+  const [idx, setIdx] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const ref = useRef<HTMLElement>(null)
+  const ctrl = useRef(makeControl())
+  const { go } = useUI()
+  const f = blister.flavors[idx]
+
+  useEffect(() => {
+    if (!auto) return
+    let inView = false
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting }, { threshold: 0.35 })
+    io.observe(ref.current!)
+    const t = setInterval(() => { if (inView && !document.hidden) setIdx((i) => (i + 1) % blister.flavors.length) }, 3800)
+    return () => { clearInterval(t); io.disconnect() }
+  }, [auto])
+
+  return (
+    <section ref={ref} className="drop" style={{ ['--fc' as string]: f.color, ['--fg' as string]: f.glow }}>
+      <div className="drop__bg" />
+      <div className="drop__inner">
+        <div className="drop__copy">
+          <p className="eyebrow" data-reveal><span className="drop__new">New</span> 7-OH Blister</p>
+          <h2 className="h2" data-split>Six to go.</h2>
+          <p className="lead" data-reveal>Six 200mg tablets sealed in clear bubbles on a chrome card — the same Breeze 7-OH, made to carry. Five flavors, one display box each.</p>
+          <dl className="drop__specs" data-reveal>
+            <div><dt>Tablets</dt><dd>{blister.count}</dd></div>
+            <div><dt>Per tablet</dt><dd>{blister.perTablet}<small>mg</small></dd></div>
+            <div><dt>Per blister</dt><dd>{blister.total.toLocaleString('en-US')}<small>mg</small></dd></div>
+            <div><dt>MSRP</dt><dd>{blister.price.replace(/\.\d+$/, '')}<small>.{blister.price.split('.')[1]}</small></dd></div>
+          </dl>
+          <div className="drop__chips" data-reveal role="tablist" aria-label="Blister flavors">
+            {blister.flavors.map((fl, i) => (
+              <button key={fl.id} role="tab" aria-selected={i === idx} className={`chip ${i === idx ? 'is-on' : ''}`} style={{ ['--c' as string]: fl.color }} onClick={() => { setAuto(false); setIdx(i) }}>{fl.name}</button>
+            ))}
+          </div>
+          <button className="btn btn--solid" data-reveal onClick={(e) => go('/7oh/blister', 'black', { x: e.clientX, y: e.clientY })}>View blister in 3D</button>
+        </div>
+        <div className="drop__view">
+          <span className="drop__name script" key={f.id}>{f.name}</span>
+          <BottleStage side="black" model="blister" flavorId={f.id} control={ctrl} interactive fill={0.74} autoRotate={0.35} className="drop__stage" />
+          <span className="fshow__hint">Drag to flip the card</span>
+        </div>
+      </div>
+      <div className="drop__boxes">
+        {blister.flavors.map((fl, i) => (
+          <button key={fl.id} className={`drop__box ${i === idx ? 'is-on' : ''}`} style={{ ['--c' as string]: fl.glow }} onClick={() => { setAuto(false); setIdx(i) }} data-tilt>
+            <img src={blisterImg('box', fl.id)} alt={`Breeze 7-OH blister display box, ${fl.name}`} loading="lazy" />
+            <span className="script">{fl.name}</span>
+          </button>
+        ))}
       </div>
     </section>
   )
