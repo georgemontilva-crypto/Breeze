@@ -25,12 +25,12 @@ export default function Portal() {
   useEffect(() => {
     if (vertical) {
       Object.assign(ctrlW.current, { x: 0.2, y: 0.25, scale: 0.6 })
-      Object.assign(ctrlB.current, { x: -0.31, y: -0.27, scale: 0.52 })
-      Object.assign(ctrlX.current, { x: -0.09, y: -0.25, scale: 0.46 })
+      Object.assign(ctrlB.current, { x: -0.17, y: -0.18, scale: 0.42 })
+      Object.assign(ctrlX.current, { x: 0.16, y: -0.18, scale: 0.38 })
     } else {
       Object.assign(ctrlW.current, { x: -0.25, y: -0.03, scale: 0.92 })
-      Object.assign(ctrlB.current, { x: 0.15, y: 0.0, scale: 0.86 })
-      Object.assign(ctrlX.current, { x: 0.285, y: 0.02, scale: 0.62 })
+      Object.assign(ctrlB.current, { x: 0.145, y: 0.05, scale: 0.76 })
+      Object.assign(ctrlX.current, { x: 0.36, y: 0.06, scale: 0.58 })
     }
   }, [vertical])
 
@@ -54,8 +54,8 @@ export default function Portal() {
       el.style.setProperty('--split', `${cur}%`)
       const k = (cur - 50) / 22
       ctrlW.current.scale = (vertical ? 0.6 : 0.92) + Math.max(0, k) * 0.1
-      ctrlB.current.scale = (vertical ? 0.52 : 0.86) + Math.max(0, -k) * 0.1
-      ctrlX.current.scale = (vertical ? 0.46 : 0.62) + Math.max(0, -k) * 0.08
+      ctrlB.current.scale = (vertical ? 0.42 : 0.76) + Math.max(0, -k) * 0.06
+      ctrlX.current.scale = (vertical ? 0.38 : 0.58) + Math.max(0, -k) * 0.05
     }
     raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave) }
