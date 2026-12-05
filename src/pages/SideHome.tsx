@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import BottleStage, { makeControl } from '../three/BottleStage'
-import { blister, blisterImg, photoUrl, products, type Side } from '../data'
+import { products, type Side } from '../data'
 import { gsap, ScrollTrigger } from '../lib/smooth'
 import { isMobile, useReveals, useTilt } from '../lib/hooks'
 import { useUI } from '../components/UI'
@@ -16,15 +16,12 @@ export default function SideHome({ side }: { side: Side }) {
       <Hero side={side} />
       <Marquee side={side} />
       <FlavorShowcase side={side} />
-      {side === 'white' ? <MotionGallery /> : <Lineup />}
-      {side === 'black' && <BlisterDrop />}
-      {side === 'white' && <Campaign />}
-      <LabTeaser side={side} />
+      <MotionGallery />
+      <Campaign />
+      <LabTeaser />
       <section className="statement">
         <p className="statement__txt" data-fill>
-          {side === 'white'
-            ? 'Soft colors. Bright flavors. Breeze Botanical Tablets bring a lighter mood to your day — ten tablets, five flavors, zero noise.'
-            : 'Deep black. Liquid gold. Breeze 7-OH is the bold side of the brand — eight flavors wrapped in chrome and shadow, made strictly for adults.'}
+          Soft colors. Bright flavors. Breeze Botanical Tablets bring a lighter mood to your day — ten tablets, five flavors, zero noise.
         </p>
         <span className="statement__sig">{p.tagline}</span>
       </section>
@@ -78,10 +75,10 @@ function Hero({ side }: { side: Side }) {
     <section ref={sec} className="hero">
       <div className="hero__sticky">
         <div className="hero__glow" />
-        <div className="hero__word" aria-hidden>{side === 'white' ? 'BOTANICAL' : '7-HYDROXY'}</div>
+        <div className="hero__word" aria-hidden>BOTANICAL</div>
         <BottleStage side={side} flavorId={p.flavors[0].id} control={ctrl} interactive fill={0.66} autoRotate={0} className="hero__stage" />
         <div className="hero__head">
-          <p className="hero__kicker eyebrow">{side === 'white' ? 'Breeze · Botanical Tablets' : 'Breeze · 7-Hydroxymitragynine'}</p>
+          <p className="hero__kicker eyebrow">Breeze · Botanical Tablets</p>
           <h1 className="hero__title">
             {words.map((w, i) => (
               <span key={i} className="hero__line"><span className="w"><span className="wi">{w}</span></span> </span>
@@ -90,7 +87,7 @@ function Hero({ side }: { side: Side }) {
         </div>
         <div className="hero__specs">
           <div className="hero__spec"><b>{p.count}</b><span>Count<small>tablets per bottle</small></span></div>
-          <div className="hero__spec"><b>{p.perTablet}<em>mg</em></b><span>Per tablet<small>{side === 'white' ? 'botanical blend' : '7-hydroxymitragynine'}</small></span></div>
+          <div className="hero__spec"><b>{p.perTablet}<em>mg</em></b><span>Per tablet<small>botanical blend</small></span></div>
           <div className="hero__spec"><b>{p.total.toLocaleString('en-US')}<em>mg</em></b><span>{p.totalLabel}<small>{p.flavors.length} flavors to choose</small></span></div>
         </div>
         <div className="hero__end">
@@ -175,7 +172,7 @@ function FlavorShowcase({ side }: { side: Side }) {
       <div className="fshow__inner">
         <div className="fshow__copy">
           <p className="eyebrow" data-reveal>Pick your flavor</p>
-          <h2 className="h2" data-split>{side === 'white' ? 'Five flavors. One breeze.' : 'Eight flavors. Pure chrome.'}</h2>
+          <h2 className="h2" data-split>Five flavors. One breeze.</h2>
           <ul className="fshow__list" role="tablist" aria-label="Flavors">
             {p.flavors.map((fl, i) => (
               <li key={fl.id}>
@@ -246,100 +243,7 @@ function Campaign() {
   )
 }
 
-function Lineup() {
-  const p = products.black
-  const ref = useRef<HTMLElement>(null)
-  useLayoutEffect(() => {
-    if (isMobile()) return
-    const el = ref.current!
-    const ctx = gsap.context(() => {
-      const track = el.querySelector<HTMLElement>('.lineup__track')!
-      gsap.to(track, {
-        x: () => -(track.scrollWidth - window.innerWidth + 64),
-        ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top top', end: () => `+=${track.scrollWidth}`, pin: el.querySelector('.lineup__pin'), scrub: 0.8, invalidateOnRefresh: true },
-      })
-    }, el)
-    return () => ctx.revert()
-  }, [])
-  return (
-    <section ref={ref} className="lineup">
-      <div className="lineup__pin">
-        <div className="lineup__head">
-          <p className="eyebrow">The lineup</p>
-          <h2 className="h2">Eight shades of dark.</h2>
-        </div>
-        <div className="lineup__track">
-          {p.flavors.map((f, i) => (
-            <figure key={f.id} className="lineup__card" style={{ ['--c' as string]: f.glow }} data-tilt>
-              <span className="lineup__num">0{i + 1}</span>
-              <img src={photoUrl('black', f.id)} alt={`Breeze 7-OH ${f.name}`} loading="lazy" />
-              <figcaption><span className="script">{f.name}</span><small>10 ct · 200mg</small></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function BlisterDrop() {
-  const [idx, setIdx] = useState(0)
-  const [auto, setAuto] = useState(true)
-  const ref = useRef<HTMLElement>(null)
-  const ctrl = useRef(makeControl())
-  const { go } = useUI()
-  const f = blister.flavors[idx]
-
-  useEffect(() => {
-    if (!auto) return
-    let inView = false
-    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting }, { threshold: 0.35 })
-    io.observe(ref.current!)
-    const t = setInterval(() => { if (inView && !document.hidden) setIdx((i) => (i + 1) % blister.flavors.length) }, 3800)
-    return () => { clearInterval(t); io.disconnect() }
-  }, [auto])
-
-  return (
-    <section ref={ref} className="drop" style={{ ['--fc' as string]: f.color, ['--fg' as string]: f.glow }}>
-      <div className="drop__bg" />
-      <div className="drop__inner">
-        <div className="drop__copy">
-          <p className="eyebrow" data-reveal><span className="drop__new">New</span> 7-OH Blister</p>
-          <h2 className="h2" data-split>Six to go.</h2>
-          <p className="lead" data-reveal>Six 200mg tablets sealed in clear bubbles on a chrome card — the same Breeze 7-OH, made to carry. Five flavors, one display box each.</p>
-          <dl className="drop__specs" data-reveal>
-            <div><dt>Tablets</dt><dd>{blister.count}</dd></div>
-            <div><dt>Per tablet</dt><dd>{blister.perTablet}<small>mg</small></dd></div>
-            <div><dt>Per blister</dt><dd>{blister.total.toLocaleString('en-US')}<small>mg</small></dd></div>
-            <div><dt>MSRP</dt><dd>{blister.price.replace(/\.\d+$/, '')}<small>.{blister.price.split('.')[1]}</small></dd></div>
-          </dl>
-          <div className="drop__chips" data-reveal role="tablist" aria-label="Blister flavors">
-            {blister.flavors.map((fl, i) => (
-              <button key={fl.id} role="tab" aria-selected={i === idx} className={`chip ${i === idx ? 'is-on' : ''}`} style={{ ['--c' as string]: fl.color }} onClick={() => { setAuto(false); setIdx(i) }}>{fl.name}</button>
-            ))}
-          </div>
-          <button className="btn btn--solid" data-reveal onClick={(e) => go('/7oh/blister', 'black', { x: e.clientX, y: e.clientY })}>View blister in 3D</button>
-        </div>
-        <div className="drop__view">
-          <span className="drop__name script" key={f.id}>{f.name}</span>
-          <BottleStage side="black" model="blister" flavorId={f.id} control={ctrl} interactive fill={0.74} autoRotate={0.35} className="drop__stage" />
-          <span className="fshow__hint">Drag to tilt the card</span>
-        </div>
-      </div>
-      <div className="drop__boxes">
-        {blister.flavors.map((fl, i) => (
-          <button key={fl.id} className={`drop__box ${i === idx ? 'is-on' : ''}`} style={{ ['--c' as string]: fl.glow }} onClick={() => { setAuto(false); setIdx(i) }} data-tilt>
-            <img src={blisterImg('box', fl.id)} alt={`Breeze 7-OH blister display box, ${fl.name}`} loading="lazy" />
-            <span className="script">{fl.name}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function LabTeaser({ side }: { side: Side }) {
+function LabTeaser() {
   const { openLab } = useUI()
   return (
     <section className="labt">
@@ -353,7 +257,7 @@ function LabTeaser({ side }: { side: Side }) {
           <p className="lead">Every flavor has its own third-party certificate of analysis from PharmLabs San Diego (ISO/IEC 17025). Read them all here or scan the QR on your label.</p>
           <button className="btn btn--solid" onClick={() => openLab()}>See lab reports</button>
         </div>
-        <Logo variant={side === 'black' ? 'silver' : 'navy'} className="labt__logo" />
+        <Logo variant="navy" className="labt__logo" />
       </div>
     </section>
   )

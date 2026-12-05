@@ -16,7 +16,7 @@ export const useUI = () => useContext(Ctx)
 export function UIProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const overlay = useRef<HTMLDivElement>(null)
-  const [overSide, setOverSide] = useState<Side>('black')
+  const [overSide, setOverSide] = useState<Side>('white')
   const [lab, setLab] = useState<{ side: Side; id: string } | null>(null)
   const busy = useRef(false)
 
@@ -54,7 +54,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   }, [navigate])
 
   const openLab = useCallback((flavorId?: string, sideArg?: Side) => {
-    const side = sideArg ?? sideFromPath(window.location.pathname) ?? 'black'
+    const side = sideArg ?? sideFromPath(window.location.pathname) ?? 'white'
     if (flavorId) setLab({ side, id: flavorId })
     else go(products[side].base + '/lab-reports', side)
   }, [go])
@@ -63,7 +63,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={{ go, openLab }}>
       {children}
       <div ref={overlay} className={`xfade xfade--${overSide}`} aria-hidden>
-        <Logo variant={overSide === 'black' ? 'silver' : 'navy'} className="xfade__logo" />
+        <Logo variant="navy" className="xfade__logo" />
       </div>
       {lab && <LabViewer side={lab.side} flavorId={lab.id} onClose={() => setLab(null)} onPick={(id) => setLab({ side: lab.side, id })} />}
     </Ctx.Provider>
@@ -148,13 +148,8 @@ export function AgeGate() {
   }
   return (
     <div ref={ref} className="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-      <div className="gate__half gate__half--w" />
-      <div className="gate__half gate__half--b" />
       <div className="gate__in">
-        <div className="gate__logos">
-          <Logo variant="navy" className="gate__logo gate__logo--w" />
-          <Logo variant="silver" className="gate__logo gate__logo--b" />
-        </div>
+        <Logo variant="navy" className="gate__logo" />
         {denied ? (
           <>
             <h2 id="gate-title" className="gate__title">Sorry.</h2>

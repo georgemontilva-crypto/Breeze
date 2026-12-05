@@ -25,12 +25,6 @@ interface Spec {
 }
 
 const SPECS: Record<Side, Spec> = {
-  black: {
-    wallTop: 1.95, shoulderTop: 2.24, neckR: 0.86, neckTop: 2.5,
-    capR: 1.03, capBottom: 2.36, capTop: 3.18,
-    labelH: 1.62, labelCenter: 1.03, labelAspect: 2048 / 641,
-    bodyColor: 0x060607, bodyRough: 0.16, capColor: 0x0d0d0e, capRough: 0.5, labelRough: 0.3,
-  },
   white: {
     wallTop: 2.3, shoulderTop: 2.58, neckR: 0.86, neckTop: 2.82,
     capR: 0.99, capBottom: 2.68, capTop: 3.62,
@@ -153,14 +147,14 @@ export function createBottle(side: Side): BottleHandle {
 
   const bodyMat = new THREE.MeshPhysicalMaterial({
     color: s.bodyColor, roughness: s.bodyRough, metalness: 0,
-    clearcoat: side === 'black' ? 1 : 0.35, clearcoatRoughness: side === 'black' ? 0.06 : 0.3,
+    clearcoat: 0.35, clearcoatRoughness: 0.3,
   })
   const body = new THREE.Mesh(new THREE.LatheGeometry(bodyProfile(s), 160), bodyMat)
   inner.add(body)
 
   const capMat = new THREE.MeshPhysicalMaterial({
     color: s.capColor, roughness: s.capRough, metalness: 0,
-    clearcoat: side === 'black' ? 0.4 : 0.15, clearcoatRoughness: 0.4,
+    clearcoat: 0.15, clearcoatRoughness: 0.4,
   })
   const cap = new THREE.Mesh(capGeometry(s), capMat)
   inner.add(cap)
@@ -168,7 +162,7 @@ export function createBottle(side: Side): BottleHandle {
   // dark ring under the cap (thread gap)
   const ring = new THREE.Mesh(
     new THREE.CylinderGeometry(s.capR - 0.05, s.capR - 0.05, 0.02, 96, 1, true),
-    new THREE.MeshBasicMaterial({ color: side === 'black' ? 0x050505 : 0xc9c9d0, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0xc9c9d0, side: THREE.DoubleSide }),
   )
   ring.position.y = s.capBottom + 0.005
   inner.add(ring)
@@ -177,7 +171,7 @@ export function createBottle(side: Side): BottleHandle {
   const arc = Math.min(Math.PI * 2, s.labelH * s.labelAspect)
   const labelMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff, roughness: s.labelRough, metalness: 0,
-    clearcoat: side === 'black' ? 0.8 : 0.35, clearcoatRoughness: 0.18,
+    clearcoat: 0.35, clearcoatRoughness: 0.18,
     transparent: false,
   })
   // thetaStart chosen so the texture's horizontal center faces +Z (camera)
@@ -192,7 +186,7 @@ export function createBottle(side: Side): BottleHandle {
   // ground shadow
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(4.2, 4.2),
-    new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: side === 'black' ? 0.9 : 0.5 }),
+    new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.5}),
   )
   shadow.rotation.x = -Math.PI / 2
   shadow.position.y = -0.01

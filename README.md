@@ -1,14 +1,14 @@
-# Breeze — Two sides. One Breeze.
+# Breeze — Botanical Tablets
 
-Brand site for Breeze tablets with two worlds:
+Brand site for Breeze Botanical Tablets (10 count · 150mg per tablet · five flavors).
 
-- `/` — portal: split screen, light (Botanical Tablets) vs dark (7-OH). Drag/hover moves the divider.
-- `/botanical/*` — white site: Home, About Us, Product (3D viewer), Contact.
-- `/7oh/*` — black site: Home, About Us, Product (3D viewer), Contact.
-- "Lab Report" opens a *Coming soon* overlay (also `/botanical/lab-report`, `/7oh/lab-report`).
+- `/` redirects to `/botanical`.
+- `/botanical` — Home, About Us, Product (3D viewer), Lab Reports, Contact.
+- Lab reports: one certificate of analysis per flavor (`public/coa`), with viewer and PDF download.
 - 21+ age gate on first visit.
+- Old `/7oh/*` links redirect to `/botanical` (the 7-OH line was removed from the site).
 
-The 3D bottle is procedural (Three.js) and wraps the real label artwork (`public/labels`).
+The 3D bottle is procedural (Three.js) and wraps the label artwork (`public/labels`).
 The logo (`public/logo.svg`) is the vector extracted from the label files.
 
 ## Stack

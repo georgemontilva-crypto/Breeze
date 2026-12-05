@@ -1,8 +1,7 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { UIProvider, AgeGate, useUI } from './components/UI'
 import { SideLayout } from './components/SiteChrome'
-import Portal from './pages/Portal'
 import SideHome from './pages/SideHome'
 import About from './pages/About'
 import ProductPage from './pages/ProductPage'
@@ -20,10 +19,10 @@ function LabRoute({ side }: { side: Side }) {
 function NotFound() {
   const { go } = useUI()
   return (
-    <div className="nf" data-side="black">
+    <div className="nf" data-side="white">
       <h1 className="display">404</h1>
       <p className="lead">This page drifted away.</p>
-      <button className="btn btn--solid" onClick={(e) => go('/', 'black', { x: e.clientX, y: e.clientY })}>Back to Breeze</button>
+      <button className="btn btn--solid" onClick={(e) => go('/botanical', 'white', { x: e.clientX, y: e.clientY })}>Back to Breeze</button>
     </div>
   )
 }
@@ -33,10 +32,10 @@ function Titles() {
   useEffect(() => {
     const side = sideFromPath(loc.pathname)
     const seg = loc.pathname.split('/')[2]
-    const names: Record<string, string> = { about: 'About Us', product: 'Product', contact: 'Contact', 'lab-reports': 'Lab Reports', blister: '7-OH Blister' }
-    document.title = side
-      ? `${seg ? names[seg] ?? 'Breeze' : products[side].name} — Breeze ${products[side].short}`
-      : 'Breeze — Two sides. One Breeze.'
+    const names: Record<string, string> = { about: 'About Us', product: 'Product', contact: 'Contact', 'lab-reports': 'Lab Reports' }
+    document.title = side && seg
+      ? `${names[seg] ?? 'Breeze'} — Breeze Botanical Tablets`
+      : 'Breeze — Botanical Tablets'
     requestAnimationFrame(() => ScrollTrigger.refresh())
   }, [loc.pathname])
   useEffect(() => {
@@ -53,15 +52,16 @@ export default function App() {
     <UIProvider>
       <Titles />
       <Routes>
-        <Route path="/" element={<Portal />} />
-        {(['white', 'black'] as Side[]).map((s) => (
+        <Route path="/" element={<Navigate to="/botanical" replace />} />
+        {/* old dark-side links land on the site instead of a 404 */}
+        <Route path="/7oh/*" element={<Navigate to="/botanical" replace />} />
+        {(['white'] as Side[]).map((s) => (
           <Route key={s} path={products[s].base} element={<SideLayout key={s} side={s} />}>
             <Route index element={<SideHome key={s} side={s} />} />
             <Route path="about" element={<About key={s} side={s} />} />
             <Route path="product" element={<ProductPage key={s} side={s} />} />
             <Route path="contact" element={<Contact key={s} side={s} />} />
             <Route path="lab-reports" element={<LabReports key={s} side={s} />} />
-            {s === 'black' && <Route path="blister" element={<ProductPage key="blister" side="black" model="blister" />} />}
             <Route path="lab-report" element={<LabRoute side={s} />} />
           </Route>
         ))}
