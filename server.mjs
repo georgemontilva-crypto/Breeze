@@ -62,8 +62,12 @@ app.post('/api/contact', async (req, res) => {
 
 app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }))
 app.use(express.static(dist, { maxAge: '7d', index: false }))
-app.get('*', (_req, res) => {
+// Only real pages answer 200; anything else (removed products, missing files) is a true 404.
+const PAGES = /^\/(botanical(\/(about|product|contact|lab-reports|lab-report))?\/?)?$/
+app.get('*', (req, res) => {
   res.set('Cache-Control', 'no-cache, no-store, must-revalidate')
+  if (!PAGES.test(req.path)) res.status(404)
+  if (path.extname(req.path)) return res.type('txt').send('Not found')
   res.sendFile(path.join(dist, 'index.html'))
 })
 

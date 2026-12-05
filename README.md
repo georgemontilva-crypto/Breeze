@@ -6,7 +6,7 @@ Brand site for Breeze Botanical Tablets (10 count · 150mg per tablet · five fl
 - `/botanical` — Home, About Us, Product (3D viewer), Lab Reports, Contact.
 - Lab reports: one certificate of analysis per flavor (`public/coa`), with viewer and PDF download.
 - 21+ age gate on first visit.
-- Old `/7oh/*` links redirect to `/botanical` (the 7-OH line was removed from the site).
+- The 7-OH line and its `/7oh` addresses were removed from the site; those URLs now show the 404 page.
 
 The 3D bottle is procedural (Three.js) and wraps the label artwork (`public/labels`).
 The logo (`public/logo.svg`) is the vector extracted from the label files.

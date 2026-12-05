@@ -53,8 +53,6 @@ export default function App() {
       <Titles />
       <Routes>
         <Route path="/" element={<Navigate to="/botanical" replace />} />
-        {/* old dark-side links land on the site instead of a 404 */}
-        <Route path="/7oh/*" element={<Navigate to="/botanical" replace />} />
         {(['white'] as Side[]).map((s) => (
           <Route key={s} path={products[s].base} element={<SideLayout key={s} side={s} />}>
             <Route index element={<SideHome key={s} side={s} />} />
